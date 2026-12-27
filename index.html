@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600&display=swap');
+
+:root {
+    --bg: #fff5f3;
+    --pink: #e8a6ad;
+    --deep: #bd737f;
+    --paper: #fffdf8;
+    --ink: #554448;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100svh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 15% 20%, #f9dce0 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 80%, #f5dce0 0%, transparent 45%),
+        var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    padding: 24px 15px;
+}
+
+/* Background decoration */
+
+.background-glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: #f6cbd1;
+    filter: blur(100px);
+    opacity: .35;
+    pointer-events: none;
+}
+
+.glow-one {
+    top: -120px;
+    left: -100px;
+}
+
+.glow-two {
+    bottom: -130px;
+    right: -100px;
+}
+
+/* Main layout */
+
+.container {
+    width: 100%;
+    max-width: 540px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.top-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #b77e86;
+    margin-bottom: 15px;
+}
+
+.heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 7vw, 38px);
+    font-weight: 500;
+    color: #885b65;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #a58286;
+    margin-bottom: 48px;
+}
+
+/* Envelope */
+
+.envelope-area {
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+    position: relative;
+}
+
+.envelope {
+    width: min(310px, 82vw);
+    height: 195px;
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 15px 20px #c78c9533);
+    transition: transform .5s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.envelope-base {
+    position: absolute;
+    inset: 0;
+    background: #e8b2b8;
+    border-radius: 5px;
+    z-index: 2;
+}
+
+.envelope-left {
+    position: absolute;
+    inset: 0;
+    background: #e2a3ac;
+    clip-path: polygon(0 0, 50% 55%, 0 100%);
+    z-index: 4;
+}
+
+.envelope-right {
+    position: absolute;
+    inset: 0;
+    background: #e9b4ba;
+    clip-path: polygon(100% 0, 50% 55%, 100% 100%);
+    z-index: 4;
+}
+
+.envelope-bottom {
+    position: absolute;
+    inset: 0;
+    background: #d995a0;
+    clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+    z-index: 5;
+    border-radius: 0 0 5px 5px;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #f0c1c5;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top;
+    transform: rotateX(0deg);
+    transition: transform .8s ease;
+    z-index: 7;
+    backface-visibility: visible;
+}
+
+.wax-seal {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #b96778;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffe8e9;
+    font-size: 21px;
+    box-shadow: 0 3px 9px #9b5b653f;
+    transition: opacity .3s ease;
+}
+
+/* Letter inside envelope */
+
+.letter {
+    position: absolute;
+    width: 88%;
+    height: 180px;
+    left: 6%;
+    bottom: 8px;
+    background: var(--paper);
+    border-radius: 4px;
+    z-index: 3;
+    transition:
+        transform 1s cubic-bezier(.2,.8,.2,1),
+        height .8s ease,
+        opacity .4s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 8px #9c6c6c18;
+}
+
+.letter-preview {
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    color: #b87883;
+    transform: rotate(-4deg);
+}
+
+/* Opening state */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .wax-seal {
+    opacity: 0;
+}
+
+.envelope.open .letter {
+    transform: translateY(-105px);
+    height: 225px;
+}
+
+/* Read button */
+
+.open-btn {
+    border: 1px solid #e4aab2;
+    background: #fffaf9;
+    color: #a86876;
+    padding: 13px 29px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 5px 15px #b77e8615;
+    margin-top: 15px;
+}
+
+.open-btn:hover {
+    background: #eab5bc;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.hint {
+    margin-top: 14px;
+    font-size: 11px;
+    color: #b18e93;
+}
+
+/* Full letter */
+
+.letter-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(255, 244, 242, .94);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 15px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .7s ease, visibility .7s;
+    overflow-y: auto;
+}
+
+.letter-screen.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.letter-card {
+    width: 100%;
+    max-width: 510px;
+    background: var(--paper);
+    padding: 36px 34px;
+    border: 1px solid #f0e2dc;
+    box-shadow: 0 20px 70px #a8797930;
+    border-radius: 4px;
+    position: relative;
+    transform: translateY(35px) scale(.97);
+    transition: transform .8s cubic-bezier(.2,.8,.2,1);
+    margin: auto;
+}
+
+.letter-screen.visible .letter-card {
+    transform: translateY(0) scale(1);
+}
+
+.letter-card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid #f2e5df;
+    pointer-events: none;
+}
+
+.letter-top {
+    text-align: center;
+    margin-bottom: 27px;
+}
+
+.small-heart {
+    color: #cf8994;
+    font-size: 23px;
+    margin-bottom: 9px;
+}
+
+.letter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: #95636c;
+    font-style: italic;
+}
+
+.letter-divider {
+    width: 55px;
+    height: 1px;
+    background: #dfb2b5;
+    margin: 16px auto 0;
+}
+
+.message {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    line-height: 2;
+    color: #69565a;
+    text-align: left;
+    white-space: pre-line;
+    position: relative;
+    z-index: 1;
+}
+
+.signature {
+    margin-top: 29px;
+    text-align: right;
+    position: relative;
+    z-index: 1;
+}
+
+.signature-small {
+    font-size: 11px;
+    color: #b18c91;
+    margin-bottom: 5px;
+}
+
+.signature-name {
+    font-family: 'Caveat', cursive;
+    font-size: 35px;
+    color: #b66f7d;
+}
+
+.bottom-heart {
+    text-align: center;
+    color: #d18b98;
+    font-size: 15px;
+    margin-top: 23px;
+    position: relative;
+    z-index: 1;
+}
+
+.close-btn {
+    display: block;
+    margin: 22px auto 0;
+    background: transparent;
+    border: 1px solid #e7bdc1;
+    border-radius: 30px;
+    color: #ad7880;
+    padding: 10px 22px;
+    font-size: 11px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    position: relative;
+    z-index: 2;
+}
+
+.close-btn:hover {
+    background: #f9e9e9;
+}
+
+/* Floating hearts */
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #d99aa4;
+    opacity: 0;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+    z-index: 30;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: .6; }
+    85% { opacity: .4; }
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+
+@media(max-width: 480px) {
+    .letter-card {
+        padding: 30px 24px;
+    }
+
+    .message {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .letter-title {
+        font-size: 24px;
+    }
+
+    .envelope-area {
+        height: 240px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<main class="container">
+
+    <div class="top-label">Something for you</div>
+
+    <h1 class="heading">You've got a letter 💌</h1>
+
+    <p class="subtitle">
+        Someone has something they'd like to tell you...
+    </p>
+
+    <div class="envelope-area">
+
+        <div class="envelope" id="envelope">
+
+            <div class="envelope-base"></div>
+
+            <div class="letter">
+                <div class="letter-preview">For Saksham ♡</div>
+            </div>
+
+            <div class="envelope-left"></div>
+            <div class="envelope-right"></div>
+            <div class="envelope-bottom"></div>
+
+            <div class="envelope-flap"></div>
+
+            <div class="wax-seal">♥</div>
+
+        </div>
+
+    </div>
+
+    <button class="open-btn" id="openBtn">
+        Open your letter ✨
+    </button>
+
+    <p class="hint">It's just for you ♡</p>
+
+</main>
+
+
+<!-- Actual letter -->
+
+<div class="letter-screen" id="letterScreen">
+
+    <article class="letter-card">
+
+        <div class="letter-top">
+            <div class="small-heart">♡</div>
+            <h2 class="letter-title">A little confession...</h2>
+            <div class="letter-divider"></div>
+        </div>
+
+        <div class="message">Hey, thank you for opening the letter ✨. I know this might feel a little awkward for both of us, but I really wanted to tell you something. The way you smile, speak, and just everything about you makes me fall for you even more 🧿. Honestly, if I started writing about you, I could write a whole story 🤧. I know what happened back in 8th standard, so I’m not sure if you’ll accept this, though I really hope you do. Just know that if you say yes, I’ll always try my best to stand by your side 💗. I really like you, actually, I think I love you 🍀. Remember how Aadhya and I used to say "pineapple" and she would tease me? We actually nicknamed you "Pineapple" 🍍. If you accept, we can start something really happy together 💗. And if you don’t feel the same way, that’s completely okay too, we can stay friends just like always. I’ll make sure nobody finds out and keep it completely secret if you want 👉🏻👈🏻 lemme tell you one more thing, I like you since October.</div>
+
+        <div class="signature">
+            <div class="signature-small">With lots of feelings,</div>
+            <div class="signature-name">Aditi ♡</div>
+        </div>
+
+        <div class="bottom-heart">♡</div>
+
+        <button class="close-btn" id="closeBtn">
+            Close letter
+        </button>
+
+    </article>
+
+</div>
+
+
+<script>
+const envelope = document.getElementById("envelope");
+const openBtn = document.getElementById("openBtn");
+const letterScreen = document.getElementById("letterScreen");
+const closeBtn = document.getElementById("closeBtn");
+
+let opened = false;
+
+function openLetter() {
+
+    if (opened) return;
+
+    opened = true;
+
+    envelope.classList.add("open");
+
+    openBtn.style.opacity = "0";
+    openBtn.style.pointerEvents = "none";
+
+    document.querySelector(".hint").style.opacity = "0";
+
+    // Let the envelope animation play first
+    setTimeout(() => {
+        letterScreen.classList.add("visible");
+        createHearts();
+    }, 1150);
+}
+
+function closeLetter() {
+
+    letterScreen.classList.remove("visible");
+
+    setTimeout(() => {
+        envelope.classList.remove("open");
+
+        opened = false;
+
+        openBtn.style.opacity = "1";
+        openBtn.style.pointerEvents = "auto";
+
+        document.querySelector(".hint").style.opacity = "1";
+    }, 500);
+}
+
+function createHearts() {
+
+    for (let i = 0; i < 9; i++) {
+
+        setTimeout(() => {
+
+            const heart = document.createElement("div");
+
+            heart.className = "floating-heart";
+            heart.innerHTML = ["♡", "♥", "✧", "💕"][
+                Math.floor(Math.random() * 4)
+            ];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (12 + Math.random() * 16) + "px";
+            heart.style.animationDuration = (5 + Math.random() * 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 9500);
+
+        }, i * 300);
+    }
+}
+
+openBtn.addEventListener("click", openLetter);
+envelope.addEventListener("click", openLetter);
+closeBtn.addEventListener("click", closeLetter);
+
+</script>
+
+</body>
+</html>
